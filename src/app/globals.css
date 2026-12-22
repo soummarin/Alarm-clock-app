@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+/* ===================================================
+   RISE — Premium Dark-First Design System
+   =================================================== */
+:root {
+  /* === RISE Color Palette === */
+  --bg:          #0B0F1A;
+  --surface:     #141B2D;
+  --elevated:    #1A2335;
+  --border:      rgba(255, 255, 255, 0.06);
+  --border-mid:  rgba(255, 255, 255, 0.10);
+
+  /* Accents */
+  --cyan:        #00F0FF;
+  --cyan-dim:    rgba(0, 240, 255, 0.12);
+  --cyan-glow:   rgba(0, 240, 255, 0.25);
+  --violet:      #8B5CF6;
+  --violet-dim:  rgba(139, 92, 246, 0.15);
+  --coral:       #FF6B4A;
+  --coral-dim:   rgba(255, 107, 74, 0.15);
+  --coral-glow:  rgba(255, 107, 74, 0.30);
+  --success:     #34D399;
+  --success-dim: rgba(52, 211, 153, 0.12);
+  --warning:     #FBBF24;
+  --danger:      #F87171;
+
+  /* Text */
+  --text:        #FFFFFF;
+  --text-sub:    #94A3B8;
+  --text-muted:  #64748B;
+
+  /* Aliases for backward compat */
+  --bg-color:         var(--bg);
+  --text-color:       var(--text);
+  --text-secondary:   var(--text-sub);
+  --card-bg:          var(--surface);
+  --card-secondary:   var(--elevated);
+  --card-border:      var(--border);
+  --primary:          var(--coral);
+  --primary-hover:    #ff7d5f;
+  --primary-light:    var(--coral-dim);
+  --secondary:        var(--violet);
+  --secondary-light:  var(--violet-dim);
+  --accent:           var(--warning);
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 40px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.15);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+  --shadow-cyan: 0 0 24px rgba(0,240,255,0.2), 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-coral: 0 0 24px rgba(255,107,74,0.25), 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-violet: 0 0 24px rgba(139,92,246,0.2), 0 4px 20px rgba(0,0,0,0.4);
+
+  /* Blur */
+  --blur: blur(20px);
+  --blur-sm: blur(8px);
+
+  /* Typography */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+
+  /* Layout */
+  --nav-height: 76px;
+}
+
+/* Light mode override (minimal — dark is primary) */
+[data-theme="light"] {
+  --bg:         #F0F4FF;
+  --surface:    #FFFFFF;
+  --elevated:   #F8FAFF;
+  --border:     rgba(0,0,0,0.07);
+  --border-mid: rgba(0,0,0,0.12);
+  --text:       #0B0F1A;
+  --text-sub:   #5E6A85;
+  --text-muted: #94A3B8;
+  --bg-color:   var(--bg);
+  --text-color: var(--text);
+  --text-secondary: var(--text-sub);
+  --card-bg:    var(--surface);
+  --card-secondary: var(--elevated);
+  --card-border: var(--border);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.05);
+  --shadow-md:  0 4px 20px rgba(0,0,0,0.10);
+  --shadow-lg:  0 10px 40px rgba(0,0,0,0.12);
+}
+
+/* ===================================================
+   BASE RESET
+   =================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: var(--font-main);
+  background-color: #050508;
+  color: var(--text);
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+/* ===================================================
+   APP SHELL — Smartphone Mockup on Desktop
+   =================================================== */
+.app-container {
+  max-width: 430px;
+  margin: 16px auto;
+  height: calc(100vh - 32px);
+  max-height: 932px;
+  position: relative;
+  background: var(--bg);
+  /* Premium device frame effect */
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 0 0 10px #0D0D14,
+    0 0 0 11px rgba(255,255,255,0.06),
+    0 30px 80px rgba(0,0,0,0.8);
+  border-radius: 52px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  html, body { background-color: var(--bg); }
+  .app-container {
+    margin: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ===================================================
+   SCROLLABLE MAIN CONTENT
+   =================================================== */
+.main-content {
+  flex: 1;
+  padding: 0 16px 20px 16px;
+  padding-bottom: calc(var(--nav-height) + 20px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  z-index: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===================================================
+   TYPOGRAPHY HELPERS
+   =================================================== */
+.display-time {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #00F0FF 0%, #0080FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-coral {
+  background: linear-gradient(135deg, #FF6B4A 0%, #FF9A5C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-violet {
+  background: linear-gradient(135deg, #8B5CF6 0%, #C084FC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===================================================
+   ALARM DISABLED STATE
+   =================================================== */
+.alarm-disabled { opacity: 0.4; filter: grayscale(0.5); }
+.alarm-disabled .time-title {
+  text-decoration: line-through;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+}
+
+/* ===================================================
+   AMBIENT GRADIENTS (time-of-day headers)
+   =================================================== */
+.bg-gradient-morning {
+  background: linear-gradient(160deg, #1E1428 0%, #0B0F1A 100%);
+  position: relative;
+}
+.bg-gradient-morning::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,180,80,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bg-gradient-day {
+  background: linear-gradient(160deg, #0B1629 0%, #0B0F1A 100%);
+  position: relative;
+}
+.bg-gradient-day::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,240,255,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bg-gradient-evening {
+  background: linear-gradient(160deg, #1A0F28 0%, #0B0F1A 100%);
+  position: relative;
+}
+.bg-gradient-evening::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,92,246,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bg-gradient-night {
+  background: linear-gradient(160deg, #070B14 0%, #0B0F1A 100%);
+  position: relative;
+}
+.bg-gradient-night::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(30,40,90,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Light mode header overrides */
+[data-theme="light"] .bg-gradient-morning,
+[data-theme="light"] .bg-gradient-day,
+[data-theme="light"] .bg-gradient-evening,
+[data-theme="light"] .bg-gradient-night {
+  background: linear-gradient(160deg, #E8F0FF 0%, #F0F4FF 100%);
+}
+[data-theme="light"] .bg-gradient-morning::before,
+[data-theme="light"] .bg-gradient-day::before,
+[data-theme="light"] .bg-gradient-evening::before,
+[data-theme="light"] .bg-gradient-night::before {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,92,246,0.08) 0%, transparent 70%);
+}
+
+/* ===================================================
+   MODAL OVERLAY & BOTTOM SHEET
+   =================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 20, 0.75);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@media (min-width: 601px) {
+  .modal-overlay { align-items: center; }
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 430px;
+  background: var(--surface);
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 8px 20px 40px 20px;
+  box-shadow: 0 -20px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-sheet::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 4px;
+  background: var(--border-mid);
+  border-radius: 2px;
+  margin: 12px auto 20px;
+}
+
+@media (min-width: 601px) {
+  .modal-sheet {
+    border-radius: 36px;
+    max-height: 88vh;
+  }
+  .modal-sheet::before { display: none; }
+}
+
+/* ===================================================
+   WAVEFORM AUDIO ANIMATION
+   =================================================== */
+@keyframes barPulse {
+  0%, 100% { height: 4px; }
+  50%       { height: 20px; }
+}
+
+.waveform-bar {
+  width: 3px;
+  background: var(--cyan);
+  border-radius: 2px;
+  display: inline-block;
+  animation: barPulse 0.7s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--cyan-glow);
+}
+.waveform-bar:nth-child(2) { animation-delay: 0.12s; }
+.waveform-bar:nth-child(3) { animation-delay: 0.24s; }
+.waveform-bar:nth-child(4) { animation-delay: 0.36s; }
+.waveform-bar:nth-child(5) { animation-delay: 0.48s; }
+
+/* ===================================================
+   CONFETTI
+   =================================================== */
+@keyframes confettiFall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(320px) rotate(360deg); opacity: 0; }
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confettiFall 2.5s ease-out forwards;
+}
+
+/* ===================================================
+   CORE ANIMATIONS
+   =================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--cyan-glow); }
+  50%       { box-shadow: 0 0 0 12px transparent; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-fade-in    { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-scale-in   { animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-up   { animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-pulse-glow { animation: pulse-glow 2.5s infinite; }
+
+
+/* ===================================================
+   GLOW EFFECTS
+   =================================================== */
+.glow-cyan   { box-shadow: var(--shadow-cyan); }
+.glow-coral  { box-shadow: var(--shadow-coral); }
+.glow-violet { box-shadow: var(--shadow-violet); }
+
+/* ===================================================
+   SCROLLBAR (hidden)
+   =================================================== */
+::-webkit-scrollbar { width: 0; background: transparent; }
