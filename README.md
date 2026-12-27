@@ -4,6 +4,12 @@ A mobile-first alarm clock web app built with **Next.js (App Router, static expo
 
 > **Project status:** Work in progress (~55% complete as a production Android alarm app, ~75% as a web/UI prototype). Core UI flows, alarm management, synthesized sounds, and most wake-up challenges work in the browser, while native Android background scheduling and several interactive features are not yet implemented.
 
+## Demo
+
+![RiseUp home, alarms, new alarm, challenges and progress screens](docs/demo/demo.gif)
+
+Recorded in the browser with sample alarms and statistics.
+
 ## Implemented Features
 
 ### Alarm Management
